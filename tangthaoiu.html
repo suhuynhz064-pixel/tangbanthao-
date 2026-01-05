@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>30 Bước Ngọt Ngào ❤️</title>
+    <style>
+        :root { --pink-main: #ff8fab; --pink-dark: #fb6f92; --pink-bg: #ffe5ec; }
+        body { margin: 0; padding: 0; background: var(--pink-bg); font-family: 'Arial', sans-serif; overflow: hidden; height: 100vh; display: flex; justify-content: center; align-items: center; }
+
+        /* THEME MỞ QUÀ */
+        #gift-scene { position: fixed; inset: 0; background: var(--pink-bg); z-index: 100; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: 1s; }
+        .gift-box { font-size: 120px; cursor: pointer; animation: bounce 1.2s infinite; }
+        .click-text { color: var(--pink-dark); font-weight: bold; margin-top: 20px; animation: pulse 1s infinite; text-align: center; padding: 0 20px; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        /* GIAO DIỆN CHÍNH */
+        #main-content { display: none; text-align: center; width: 90%; max-width: 400px; z-index: 10; animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .card { background: rgba(255, 255, 255, 0.95); padding: 30px 20px; border-radius: 30px; border: 4px solid var(--pink-main); box-shadow: 0 10px 30px rgba(251, 111, 146, 0.3); }
+        .img-main { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid var(--pink-main); margin-bottom: 15px; animation: float 3s infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        
+        h2 { color: var(--pink-dark); font-size: 18px; margin: 10px 0; min-height: 80px; line-height: 1.6; display: flex; align-items: center; justify-content: center; }
+        .counter { color: var(--pink-main); font-weight: bold; font-size: 14px; margin-bottom: 10px; }
+        .btn { padding: 12px 25px; border-radius: 50px; border: none; font-weight: 900; cursor: pointer; background: var(--pink-dark); color: #fff; box-shadow: 0 4px 10px rgba(251, 111, 146, 0.3); outline: none; }
+        .btn-no { background: #ffb3c6; position: absolute; }
+        .btn-group { display: flex; justify-content: center; gap: 15px; position: relative; min-height: 50px; }
+        
+        /* HIỆU ỨNG RƠI */
+        .falling { position: fixed; z-index: 99; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <audio id="player" preload="auto"></audio>
+
+    <div id="gift-scene" onclick="openGift()">
+        <div class="gift-box">🎁</div>
+        <div class="click-text">Chạm vào hộp quà để mở điều bất ngờ! ✨</div>
+    </div>
+
+    <div id="main-content">
+        <div class="card" id="box">
+            <div class="counter" id="countDisplay">Bước: 1 / 30</div>
+            <img src="https://files.catbox.moe/hh0rw1.jpeg" class="img-main">
+            <h2 id="text"></h2> <div class="btn-group" id="actions">
+                <button class="btn" onclick="nextStep()">BẮT ĐẦU ❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 30;
+        const playlist = [
+            "https://files.catbox.moe/q6c94z.mp3",
+            "https://files.catbox.moe/0c3mmm.mp3",
+            "https://files.catbox.moe/es1wmz.mp3"
+        ];
+        let currentTrack = 0;
+        const player = document.getElementById('player');
+
+        // Hàm xử lý nhạc
+        function initMusic() {
+            player.src = playlist[currentTrack];
+            player.play().catch(e => console.log("Music play blocked"));
+        }
+
+        player.onended = () => {
+            currentTrack = (currentTrack + 1) % playlist.length;
+            player.src = playlist[currentTrack];
+            player.play();
+        };
+
+        // KHO DỮ LIỆU ĐỂ TẠO 900+ CÂU CUTE
+        const prefixes = ["Cậu là ", "Bé yêu là ", "Người yêu của tớ là ", "Thiên thần của tớ là "];
+        const adjectives = ["đáng yêu", "xinh đẹp", "dễ thương", "tuyệt vời", "lung linh", "ngọt ngào", "ấm áp", "rạng rỡ", "tươi tắn"];
+        const verbs = ["khiến tớ say đắm", "làm tim tớ loạn nhịp", "khiến tớ yêu mỗi ngày", "là cả thế giới của tớ", "tớ thương nhất đời", "đừng bao giờ buồn nha"];
+        const emojis = ["🥰", "💋", "💓", "✨", "🎀", "👸", "🌷", "🌸", "💖", "💕", "💞"];
+
+        function generateCuteText() {
+            let p = prefixes[Math.floor(Math.random()*prefixes.length)];
+            let a = adjectives[Math.floor(Math.random()*adjectives.length)];
+            let v = verbs[Math.floor(Math.random()*verbs.length)];
+            let e = emojis[Math.floor(Math.random()*emojis.length)];
+            return `${p} người ${a} nhất, ${v} luôn á ${e}`;
+        }
+
+        // Câu hỏi mở đầu cố định sau khi mở quà
+        const initialQuestion = "Oa, quà xịn chưa! Giờ thì vượt qua 30 thử thách của tớ nhé ❤️";
+
+        function openGift() {
+            initMusic(); // Kích hoạt nhạc ngay khi chạm
+            for(let i=0; i<40; i++) setTimeout(createFalling, i*20);
+            
+            document.getElementById('gift-scene').style.opacity = '0';
+            document.getElementById('gift-scene').style.pointerEvents = 'none';
+            
+            setTimeout(() => {
+                document.getElementById('gift-scene').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                document.getElementById('text').innerText = initialQuestion; // Hiển thị câu hỏi đầu tiên
+            }, 1000);
+        }
+
+        function nextStep() {
+            if (player.paused) player.play(); // Đảm bảo nhạc phát nếu bị chặn
+            
+            currentStep++;
+            if (currentStep <= totalSteps) {
+                document.getElementById('countDisplay').innerText = `Bước: ${currentStep} / ${totalSteps}`;
+                document.getElementById('text').innerText = generateCuteText(); // Tạo câu ngẫu nhiên
+                if (currentStep === 2) { // Sau câu đầu tiên, đổi nút thành "Tiếp tục"
+                    document.getElementById('actions').innerHTML = '<button class="btn" onclick="nextStep()">TIẾP TỤC ❤️</button>';
+                }
+            } else {
+                document.getElementById('countDisplay').innerText = `Bước: ${totalSteps} / ${totalSteps}`;
+                document.getElementById('text').innerText = "Vượt qua thử thách rồi! Vậy cậu có đồng ý bên cạnh tớ mãi mãi hum? 🥰";
+                document.getElementById('actions').innerHTML = `
+                    <button class="btn" onclick="win()">ĐỒNG Ý ❤️</button>
+                    <button class="btn btn-no" id="btn-no" onmouseover="moveNo()" onclick="moveNo()">DELL</button>
+                `;
+            }
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('btn-no');
+            btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+            btn.style.position = 'fixed';
+        }
+
+        function win() {
+            document.getElementById('box').innerHTML = `
+                <img src="https://files.catbox.moe/hh0rw1.jpeg" class="img-main" style="border-color: #ff4d6d">
+                <h2>YÊU CẬU NHẤT! 💋</h2>
+                <p style="color: #fb6f92; font-weight: bold;">Mãi bên nhau cậu nhé! ❤️</p>
+            `;
+            setInterval(createFalling, 50);
+        }
+
+        function createFalling() {
+            const el = document.createElement('div');
+            el.className = 'falling';
+            el.innerHTML = ['❤️','🌸','✨','🎀','🍬','🎊'][Math.floor(Math.random()*6)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = Math.random() * 2 + 3 + 's';
+            el.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+        }
+        setInterval(createFalling, 300);
+    </script>
+</body>
+</html>
